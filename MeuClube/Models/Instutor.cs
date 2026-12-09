@@ -8,5 +8,7 @@ namespace MeuClube.Models
         public string CPF { get; set; } = "";
         public string Telefone { get; set; } = "";
         public string Especialidade { get; set; } = "";
+        public Usuario? Usuario { get; set; }
+
     }
 }

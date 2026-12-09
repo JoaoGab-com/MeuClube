@@ -1,11 +1,71 @@
 {
   "Version": 1,
-  "Hash": "eEQ5cHSWDHz2WHM7dYlYucCXCIqZ0OizyCwjD+ZwQ6A=",
+  "Hash": "+oqmh3J2DK0auklvjf6nWComufs2aftDq/faIgITaUo=",
   "Source": "MeuClube",
   "BasePath": "_content/MeuClube",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [],
-  "DiscoveryPatterns": [],
-  "Assets": []
+  "DiscoveryPatterns": [
+    {
+      "Name": "MeuClube\\wwwroot",
+      "Source": "MeuClube",
+      "ContentRoot": "C:\\Users\\manha.cetafaju\\Desktop\\SimuladoSenai\\encurtador-urls\\MeuClube\\MeuClube\\wwwroot\\",
+      "BasePath": "_content/MeuClube",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\manha.cetafaju\\Desktop\\SimuladoSenai\\encurtador-urls\\MeuClube\\MeuClube\\wwwroot\\css\\style.css",
+      "SourceId": "MeuClube",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\manha.cetafaju\\Desktop\\SimuladoSenai\\encurtador-urls\\MeuClube\\MeuClube\\wwwroot\\",
+      "BasePath": "_content/MeuClube",
+      "RelativePath": "css/style.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\style.css"
+    },
+    {
+      "Identity": "C:\\Users\\manha.cetafaju\\Desktop\\SimuladoSenai\\encurtador-urls\\MeuClube\\MeuClube\\wwwroot\\index.html",
+      "SourceId": "MeuClube",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\manha.cetafaju\\Desktop\\SimuladoSenai\\encurtador-urls\\MeuClube\\MeuClube\\wwwroot\\",
+      "BasePath": "_content/MeuClube",
+      "RelativePath": "index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\index.html"
+    },
+    {
+      "Identity": "C:\\Users\\manha.cetafaju\\Desktop\\SimuladoSenai\\encurtador-urls\\MeuClube\\MeuClube\\wwwroot\\js\\script.js",
+      "SourceId": "MeuClube",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\manha.cetafaju\\Desktop\\SimuladoSenai\\encurtador-urls\\MeuClube\\MeuClube\\wwwroot\\",
+      "BasePath": "_content/MeuClube",
+      "RelativePath": "js/script.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\script.js"
+    }
+  ]
 }

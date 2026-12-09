@@ -8,5 +8,8 @@ namespace MeuClube.Models
         public string DescricaoItem { get; set; } = "";
         public int Quantidade { get; set; }
         public string Observacoes { get; set; } = "";
+
+        public Pedido? Pedido { get; set; }
+
     }
 }

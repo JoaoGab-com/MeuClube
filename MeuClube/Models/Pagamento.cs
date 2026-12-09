@@ -5,11 +5,15 @@ namespace MeuClube.Models
     {
         public int Id { get; set; }
         public int MatriculaId { get; set; }
+
         public decimal Valor { get; set; }
+
         public DateTime DataVencimento { get; set; }
         public DateTime? DataPagamento { get; set; }
-        public string Status { get; set; } = "";
-        public string FormaPagamento { get; set; } = "";
-        public string Observacoes { get; set; } = "";
+
+        public string Status { get; set; } = "Pendente";
+        public string FormaPagamento { get; set; } = "Outro";
+
+        public string? Observacoes { get; set; }
     }
 }

@@ -1,0 +1,33 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\manha.cetafaju\\Desktop\\SimuladoSenai\\encurtador-urls\\MeuClube\\MeuClube\\wwwroot\\css\\style.css",
+      "PackagePath": "staticwebassets\\css\\style.css"
+    },
+    {
+      "Id": "C:\\Users\\manha.cetafaju\\Desktop\\SimuladoSenai\\encurtador-urls\\MeuClube\\MeuClube\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "C:\\Users\\manha.cetafaju\\Desktop\\SimuladoSenai\\encurtador-urls\\MeuClube\\MeuClube\\wwwroot\\js\\script.js",
+      "PackagePath": "staticwebassets\\js\\script.js"
+    },
+    {
+      "Id": "obj\\Debug\\net7.0\\staticwebassets\\msbuild.MeuClube.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net7.0\\staticwebassets\\msbuild.build.MeuClube.props",
+      "PackagePath": "build\\MeuClube.props"
+    },
+    {
+      "Id": "obj\\Debug\\net7.0\\staticwebassets\\msbuild.buildMultiTargeting.MeuClube.props",
+      "PackagePath": "buildMultiTargeting\\MeuClube.props"
+    },
+    {
+      "Id": "obj\\Debug\\net7.0\\staticwebassets\\msbuild.buildTransitive.MeuClube.props",
+      "PackagePath": "buildTransitive\\MeuClube.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

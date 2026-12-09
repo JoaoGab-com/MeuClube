@@ -9,5 +9,11 @@ namespace MeuClube.Models
         public string Observacoes { get; set; } = "";
         public string Status { get; set; } = "";
         public DateTime? DataAtualizacao { get; set; }
+
+        public Instrutor? Instrutor { get; set; }
+
+        public ICollection<PedidoItem> PedidoItens { get; set; }
+            = new List<PedidoItem>();
+
     }
 }

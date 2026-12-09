@@ -59,9 +59,12 @@ namespace MeuClube.Data
 
                 entity.Property(i => i.UsuarioId).HasColumnName("usuario_id");
 
-                entity.HasOne<Usuario>()
+
+                entity.HasOne(i => i.Usuario)
                     .WithMany()
-                    .HasForeignKey(i => i.UsuarioId);
+                    .HasForeignKey(i => i.UsuarioId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
             });
 
             // ESPORTES
@@ -82,23 +85,36 @@ namespace MeuClube.Data
             });
 
             // TURMAS
+
+            // TURMAS
             modelBuilder.Entity<Turma>(entity =>
             {
                 entity.ToTable("turmas");
                 entity.HasKey(t => t.Id);
 
-                entity.Property(t => t.EsporteId).HasColumnName("esporte_id");
-                entity.Property(t => t.InstrutorId).HasColumnName("instrutor_id");
-                entity.Property(t => t.CapacidadeMaxima).HasColumnName("capacidade_maxima");
+                entity.Property(t => t.EsporteId)
+                    .HasColumnName("esporte_id");
 
-                entity.HasOne<Esporte>()
-                    .WithMany()
-                    .HasForeignKey(t => t.EsporteId);
+                entity.Property(t => t.InstrutorId)
+                    .HasColumnName("instrutor_id");
 
-                entity.HasOne<Instrutor>()
+                entity.Property(t => t.CapacidadeMaxima)
+                    .HasColumnName("capacidade_maxima");
+
+                // Relacionamento com Esporte
+                entity.HasOne(t => t.Esporte)
                     .WithMany()
-                    .HasForeignKey(t => t.InstrutorId);
+                    .HasForeignKey(t => t.EsporteId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                // Relacionamento com Instrutor
+                entity.HasOne(t => t.Instrutor)
+                    .WithMany()
+                    .HasForeignKey(t => t.InstrutorId)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
+
+
 
             // TURMA_HORARIOS
             modelBuilder.Entity<TurmaHorario>(entity =>
@@ -106,15 +122,24 @@ namespace MeuClube.Data
                 entity.ToTable("turma_horarios");
                 entity.HasKey(h => h.Id);
 
-                entity.Property(h => h.TurmaId).HasColumnName("turma_id");
-                entity.Property(h => h.DiaSemana).HasColumnName("dia_semana");
-                entity.Property(h => h.HoraInicio).HasColumnName("hora_inicio");
-                entity.Property(h => h.HoraFim).HasColumnName("hora_fim");
+                entity.Property(h => h.TurmaId)
+                    .HasColumnName("turma_id");
 
-                entity.HasOne<Turma>()
+                entity.Property(h => h.DiaSemana)
+                    .HasColumnName("dia_semana");
+
+                entity.Property(h => h.HoraInicio)
+                    .HasColumnName("hora_inicio");
+
+                entity.Property(h => h.HoraFim)
+                    .HasColumnName("hora_fim");
+
+                entity.HasOne(h => h.Turma)
                     .WithMany()
-                    .HasForeignKey(h => h.TurmaId);
+                    .HasForeignKey(h => h.TurmaId)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
+
 
             // MATRICULAS
             modelBuilder.Entity<Matricula>(entity =>
@@ -160,34 +185,53 @@ namespace MeuClube.Data
             });
 
             // PEDIDOS
+
+
+
             modelBuilder.Entity<Pedido>(entity =>
             {
                 entity.ToTable("pedidos");
+
                 entity.HasKey(p => p.Id);
 
-                entity.Property(p => p.InstrutorId).HasColumnName("instrutor_id");
-                entity.Property(p => p.DataSolicitacao).HasColumnName("data_solicitacao");
-                entity.Property(p => p.DataAtualizacao).HasColumnName("data_atualizacao");
+                entity.Property(p => p.InstrutorId)
+                    .HasColumnName("instrutor_id");
 
-                entity.HasOne<Instrutor>()
+                entity.Property(p => p.DataSolicitacao)
+                    .HasColumnName("data_solicitacao");
+
+                entity.Property(p => p.DataAtualizacao)
+                    .HasColumnName("data_atualizacao");
+
+                entity.HasOne(p => p.Instrutor)
                     .WithMany()
-                    .HasForeignKey(p => p.InstrutorId);
+                    .HasForeignKey(p => p.InstrutorId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                entity.HasMany(p => p.PedidoItens)
+                    .WithOne(i => i.Pedido)
+                    .HasForeignKey(i => i.PedidoId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
 
+
+
+
             // PEDIDO_ITENS
+
             modelBuilder.Entity<PedidoItem>(entity =>
             {
                 entity.ToTable("pedido_itens");
+
                 entity.HasKey(p => p.Id);
 
-                entity.Property(p => p.PedidoId).HasColumnName("pedido_id");
-                entity.Property(p => p.DescricaoItem).HasColumnName("descricao_item");
+                entity.Property(p => p.PedidoId)
+                    .HasColumnName("pedido_id");
 
-                entity.HasOne<Pedido>()
-                    .WithMany()
-                    .HasForeignKey(p => p.PedidoId)
-                    .OnDelete(DeleteBehavior.Cascade);
+                entity.Property(p => p.DescricaoItem)
+                    .HasColumnName("descricao_item");
             });
+
         }
     }
 }
